@@ -1,0 +1,23 @@
+# The RYFORGE repository. The presentation website lives in `site/`: a Paquets
+# application (server-rendered pages, WebAssembly motion), deployed on Heroku with the
+# emk/rust buildpack and exported to GitHub Pages. The buildpack crates will join this
+# workspace as they are written.
+
+[workspace]
+resolver = "3"
+members = ["site"]
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+# The browser bundle: `cargo build -p ryforge-site --lib --target wasm32-unknown-unknown --profile wasm-release`.
+[profile.wasm-release]
+inherits = "release"
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+# Not `strip = true`: wasm-bindgen reads the `target_features` section, which stripping
+# removes. wasm-bindgen drops the names and producers sections itself.
+strip = false

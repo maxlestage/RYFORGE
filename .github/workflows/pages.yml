@@ -1,0 +1,71 @@
+# Publishes the website on GitHub Pages: https://maxlestage.github.io/RYFORGE/
+#
+# The site is exported to static files by the server itself (every page in English,
+# French and Spanish, the PWA, the browser bundle), behind the /RYFORGE base path.
+#
+# Setup, once (from a phone too): GitHub → the repository → Settings → Pages →
+# Build and deployment → Source: "GitHub Actions".
+#
+# Started by every push to master, after every auto-merge (ci.yml), and by hand:
+# Actions → GitHub Pages → Run workflow.
+
+name: GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  REPOS_TOKEN: ${{ secrets.REPOS_TOKEN }}
+  CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+  GIT_CONFIG_COUNT: ${{ secrets.REPOS_TOKEN != '' && 1 || 0 }}
+  GIT_CONFIG_KEY_0: credential.https://github.com.helper
+  GIT_CONFIG_VALUE_0: '!f() { test "$1" = get && echo username=x-access-token && echo "password=$REPOS_TOKEN"; }; f'
+
+jobs:
+  build:
+    name: Build the static site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - name: Pages settings
+        id: pages
+        uses: actions/configure-pages@v6
+        with:
+          enablement: true
+      - name: Server and browser bundle
+        run: ./heroku-build.sh
+      - name: Static export
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+        run: cargo run --release -p ryforge-site -- export dist
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
