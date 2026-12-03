@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# bin/test BUILD_DIR ENV_DIR
+#
+# Heroku CI: runs the tests of the app with `rythme test`, after bin/test-compile.
+# A project runs every test of src/ and tests/; .ry files without rythme.toml, the
+# tests of the program. The exit code is the one of `rythme test`.
+set -euo pipefail
+shopt -s nullglob
+BUILD_DIR=$(cd "$1" && pwd)
+BP_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+# shellcheck source=lib/detector.sh
+source "$BP_DIR/lib/detector.sh"
+
+export PATH="$BUILD_DIR/.ryforge/bin:$PATH"
+export RYTHME_HOME="$BUILD_DIR/.rythme"
+cd "$BUILD_DIR"
+
+# Without a single `test "..."`, `rythme test` would run the program itself, and a
+# web server never ends.
+if ! ryforge_grep_sources "$BUILD_DIR" '^[[:space:]]*test[[:space:]]+"'; then
+  echo "-----> No Rythme tests in the app (write some with test \"...\" in src/ or tests/)"
+  exit 0
+fi
+
+echo "-----> Running the tests (rythme test)"
+if [ "$(ryforge_app_kind "$BUILD_DIR")" = project ]; then
+  exec rythme test
+fi
+entry=$(ryforge_entry "$BUILD_DIR")
+if [ -z "$entry" ]; then
+  echo " !     RYFORGE cannot tell which .ry file is the program: name it main.ry" >&2
+  exit 1
+fi
+exec rythme test "$entry"

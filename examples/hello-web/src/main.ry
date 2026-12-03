@@ -1,0 +1,6 @@
+# The program: a web server on the port Heroku gives (PORT), for every address
+# (0.0.0.0), or on 8080 on your computer: http://localhost:8080
+use pages
+
+port = unwrap_or(env("PORT") "8080")
+print(serve("0.0.0.0:{port}" pages.answer))

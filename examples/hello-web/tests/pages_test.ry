@@ -1,0 +1,15 @@
+use hello_web/pages
+
+fn request(path query) = {method: "GET" path: path query: parse_query(query) headers: dict([]) body: ""}
+
+test "the home page says hello"
+  assert(contains(pages.answer(request("/" "")) "Hello from Rythme"))
+end
+
+test "a name is greeted"
+  assert_eq(pages.answer(request("/hello" "name=Ada")) "Hello, Ada!")
+end
+
+test "an unknown page is 404"
+  assert_eq(pages.answer(request("/nowhere" "")).status 404)
+end

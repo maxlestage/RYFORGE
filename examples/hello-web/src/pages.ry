@@ -1,0 +1,13 @@
+# The answers of the app: an ordinary function from a request to a response, which the
+# tests call without any server.
+
+fn page(title body) = "<!doctype html>\n<meta charset=\"utf-8\">\n<title>{title}</title>\n<h1>{title}</h1>\n{body}\n"
+
+## The answer to a request {method path query headers body}.
+fn answer(request) =
+  match [request.method request.path]
+    ["GET" "/"] -> page("Hello from Rythme" "<p>Forged by RYFORGE, running on Heroku.</p><p><a href=\"/hello?name=Ada\">/hello?name=Ada</a></p>")
+    ["GET" "/hello"] -> "Hello, {unwrap_or(get(request.query "name") "stranger")}!"
+    ["GET" "/health"] -> {headers: {"content-type": "application/json"} body: to_json({ok: true})}
+    _ -> {status: 404 body: "Nothing at {request.path}\n"}
+  end

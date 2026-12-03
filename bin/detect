@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# bin/detect BUILD_DIR
+#
+# Heroku runs this on the app to choose its buildpack. A Rythme app is a folder with
+# rythme.toml (a project from `rythme new`), a .rythme-version file, or .ry files at
+# its root. Prints the name of the buildpack and succeeds, or fails.
+set -euo pipefail
+BP_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+# shellcheck source=lib/detector.sh
+source "$BP_DIR/lib/detector.sh"
+
+if ryforge_detect "$1"; then
+  echo "Rythme"
+  exit 0
+fi
+echo "RYFORGE: no rythme.toml, .rythme-version or .ry file at the root of the app" >&2
+exit 1
