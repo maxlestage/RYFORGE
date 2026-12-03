@@ -21,7 +21,7 @@ with [Paquets](https://github.com/maxlestage/Paquets):
 | Where | URL |
 | --- | --- |
 | GitHub Pages | https://maxlestage.github.io/RYFORGE/ |
-| Heroku | https://ryforge.herokuapp.com (or the URL shown by the deploy workflow) |
+| Heroku | https://ryforge-5beae275f6da.herokuapp.com/ |
 
 ## Everything from a phone
 

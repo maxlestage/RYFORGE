@@ -22,7 +22,7 @@ Rust** con [Paquets](https://github.com/maxlestage/Paquets):
 | Dónde | URL |
 | --- | --- |
 | GitHub Pages | https://maxlestage.github.io/RYFORGE/ |
-| Heroku | https://ryforge.herokuapp.com (o la URL que muestra el workflow) |
+| Heroku | https://ryforge-5beae275f6da.herokuapp.com/ |
 
 ## Todo desde el móvil
 
