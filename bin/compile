@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# bin/compile BUILD_DIR CACHE_DIR ENV_DIR
+#
+# Heroku runs this to turn the app into a slug that starts. In order:
+#   Detect    what kind of Rythme app, which program, which version of Rythme
+#   Compiler  installs that Rythme, checked by SHA-256, cached between builds
+#   Resolve   installs the packages of rythme.toml (rythme.lock), cached
+#   Check     `rythme check`: the errors stop the build, not the dyno
+#   Release   the runtime (.profile.d) and the launch command for bin/release
+# Each step lives in lib/; see the README for the config vars.
+set -euo pipefail
+shopt -s nullglob
+
+BUILD_DIR=$(cd "$1" && pwd)
+CACHE_DIR=$2
+ENV_DIR=${3:-}
+BP_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+mkdir -p "$CACHE_DIR"
+CACHE_DIR=$(cd "$CACHE_DIR" && pwd)
+
+for module in logging configuration detector cache compiler dependencies builder runtime; do
+  # shellcheck source=/dev/null
+  source "$BP_DIR/lib/$module.sh"
+done
+
+RYFORGE_TMP=$(mktemp -d)
+export RYFORGE_TMP
+trap 'rm -rf "$RYFORGE_TMP"' EXIT
+
+ryforge_read_env "$ENV_DIR"
+
+# ----- Detect ------------------------------------------------------------------------
+ryforge_step "RYFORGE · Rythme application detected"
+version=$(ryforge_rythme_version "$BUILD_DIR")
+kind=$(ryforge_app_kind "$BUILD_DIR")
+entry=$(ryforge_entry "$BUILD_DIR")
+if [ "$kind" = project ]; then
+  name=$(ryforge_manifest_value "$BUILD_DIR" name)
+  app_version=$(ryforge_manifest_value "$BUILD_DIR" version)
+  ryforge_info "Project: ${name:-?} ${app_version:-} (rythme.toml)"
+else
+  ryforge_info "Rythme files, without rythme.toml"
+fi
+ryforge_info "Program: ${entry:-(not found: the Procfile says what runs)}"
+if [ -n "${RYTHME_VERSION:-}" ]; then
+  ryforge_info "Rythme version: $version (the RYTHME_VERSION config var)"
+elif [ -f "$BUILD_DIR/.rythme-version" ]; then
+  ryforge_info "Rythme version: $version (.rythme-version)"
+else
+  ryforge_info "Rythme version: latest (pin one with a .rythme-version file, like 1.2.0)"
+fi
+
+# ----- Compiler ----------------------------------------------------------------------
+ryforge_step "Installing Rythme ($version)"
+ryforge_cache_prepare "$CACHE_DIR"
+ryforge_install_rythme "$version" "$CACHE_DIR" "$BUILD_DIR/.ryforge/bin"
+export PATH="$BUILD_DIR/.ryforge/bin:$PATH"
+ryforge_info "$RYFORGE_RYTHME_REPORTED ready"
+
+# ----- Resolve -----------------------------------------------------------------------
+ryforge_step "Resolving dependencies"
+ryforge_install_dependencies "$BUILD_DIR" "$CACHE_DIR"
+
+# ----- Check -------------------------------------------------------------------------
+ryforge_step "Checking the program (rythme check)"
+ryforge_check "$BUILD_DIR" "$entry"
+
+# ----- Release -----------------------------------------------------------------------
+ryforge_step "Preparing the runtime"
+ryforge_write_runtime "$BUILD_DIR" "$BP_DIR"
+ryforge_process "$BUILD_DIR" "$entry"
+ryforge_check_port "$BUILD_DIR"
+
+ryforge_step_done
+echo "       Build succeeded ✓ — application ready"

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# bin/test-compile BUILD_DIR CACHE_DIR ENV_DIR
+#
+# Heroku CI: prepares the app for its tests exactly as for a deployment.
+exec "$(dirname "${BASH_SOURCE[0]}")/compile" "$@"

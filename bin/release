@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# bin/release BUILD_DIR
+#
+# Tells Heroku how the app starts when it has no Procfile: the command that bin/compile
+# found (`web: rythme run` for a project that calls `serve`...). A Procfile always wins.
+set -euo pipefail
+process="$1/.ryforge/process"
+
+echo "---"
+if [ -f "$process" ]; then
+  echo "default_process_types:"
+  sed 's/^/  /' "$process"
+fi

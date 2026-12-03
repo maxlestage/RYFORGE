@@ -1,0 +1,20 @@
+# RYFORGE, the Heroku buildpack of the Rythme language (the classic buildpack API:
+# bin/detect, bin/compile, bin/release, and bin/test-compile, bin/test for Heroku CI).
+[buildpack]
+name = "Rythme"
+
+# What the Buildpack Registry leaves out of the published buildpack: the website and
+# the tests are not needed to build an app.
+[publish.Ignore]
+files = [
+  ".github/",
+  "site/",
+  "test/",
+  "examples/",
+  "Cargo.toml",
+  "Cargo.lock",
+  "RustConfig",
+  "heroku-build.sh",
+  "Procfile",
+  "app.json",
+]

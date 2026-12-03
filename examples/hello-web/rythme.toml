@@ -1,0 +1,6 @@
+# A small Rythme web app, deployed on Heroku by RYFORGE: `rythme run` here.
+name = "hello_web"
+version = "0.1.0"
+entry = "src/main.ry"
+
+[dependencies]
