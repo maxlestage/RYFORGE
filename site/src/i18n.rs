@@ -100,6 +100,8 @@ pub struct Texts {
 
     // ----- Hero ----------------------------------------------------------------------
     pub hero_kicker: &'static str,
+    /// The slogan, one word per line of the title: Build. Package. Deploy.
+    pub hero_title: [&'static str; 3],
     pub hero_lead: &'static str,
     pub hero_sub: &'static str,
     pub hero_primary: &'static str,
@@ -249,6 +251,7 @@ pub const EN: Texts = Texts {
     loader: "Heating the forge",
 
     hero_kicker: "Official Rythme tooling",
+    hero_title: ["Build.", "Package.", "Deploy."],
     hero_lead: "The official buildpack and deployment infrastructure for the Rythme programming language.",
     hero_sub: "Forge your Rythme applications. Deploy them anywhere.",
     hero_primary: "Discover RYFORGE",
@@ -573,9 +576,9 @@ pub const EN: Texts = Texts {
 };
 
 pub const FR: Texts = Texts {
-    meta_title: "RYFORGE — Build. Package. Deploy. Le buildpack officiel de Rythme",
+    meta_title: "RYFORGE — Construire. Empaqueter. Déployer. Le buildpack officiel de Rythme",
     meta_description: "RYFORGE est le buildpack et l'infrastructure de déploiement officiels du langage de programmation Rythme : détection, compilation, dépendances, exécution et déploiement sur Heroku.",
-    og_alt: "RYFORGE : Build. Package. Deploy. Le buildpack officiel du langage Rythme.",
+    og_alt: "RYFORGE : Construire. Empaqueter. Déployer. Le buildpack officiel du langage Rythme.",
     skip: "Aller au contenu",
     nav_aria: "Navigation principale",
     nav: [
@@ -592,6 +595,7 @@ pub const FR: Texts = Texts {
     loader: "La forge chauffe",
 
     hero_kicker: "Outillage officiel de Rythme",
+    hero_title: ["Construire.", "Empaqueter.", "Déployer."],
     hero_lead: "Le buildpack et l'infrastructure de déploiement officiels du langage de programmation Rythme.",
     hero_sub: "Forgez vos applications Rythme. Déployez-les partout.",
     hero_primary: "Découvrir RYFORGE",
@@ -919,7 +923,7 @@ pub const FR: Texts = Texts {
     footer_projects: [
         "Le langage simple et purement fonctionnel, avec de l'aide partout.",
         "Le registre : chercher, ajouter et publier des paquets Rythme.",
-        "Build. Package. Deploy. Le buildpack officiel.",
+        "Construire. Empaqueter. Déployer. Le buildpack officiel.",
         "Le framework full-stack Rust avec lequel ce site est construit.",
     ],
     footer_here: "Vous êtes ici",
@@ -942,9 +946,9 @@ pub const FR: Texts = Texts {
 };
 
 pub const ES: Texts = Texts {
-    meta_title: "RYFORGE — Build. Package. Deploy. El buildpack oficial de Rythme",
+    meta_title: "RYFORGE — Construir. Empaquetar. Desplegar. El buildpack oficial de Rythme",
     meta_description: "RYFORGE es el buildpack y la infraestructura de despliegue oficiales del lenguaje de programación Rythme: detección, compilación, dependencias, ejecución y despliegue en Heroku.",
-    og_alt: "RYFORGE: Build. Package. Deploy. El buildpack oficial del lenguaje Rythme.",
+    og_alt: "RYFORGE: Construir. Empaquetar. Desplegar. El buildpack oficial del lenguaje Rythme.",
     skip: "Ir al contenido",
     nav_aria: "Navegación principal",
     nav: [
@@ -961,6 +965,7 @@ pub const ES: Texts = Texts {
     loader: "Calentando la forja",
 
     hero_kicker: "Herramientas oficiales de Rythme",
+    hero_title: ["Construir.", "Empaquetar.", "Desplegar."],
     hero_lead: "El buildpack y la infraestructura de despliegue oficiales del lenguaje de programación Rythme.",
     hero_sub: "Forja tus aplicaciones Rythme. Despliégalas en cualquier lugar.",
     hero_primary: "Descubrir RYFORGE",
@@ -1282,7 +1287,7 @@ pub const ES: Texts = Texts {
     footer_projects: [
         "El lenguaje sencillo y puramente funcional, con ayuda en todas partes.",
         "El registro: buscar, añadir y publicar paquetes Rythme.",
-        "Build. Package. Deploy. El buildpack oficial.",
+        "Construir. Empaquetar. Desplegar. El buildpack oficial.",
         "El framework full-stack de Rust con el que está hecho este sitio.",
     ],
     footer_here: "Estás aquí",

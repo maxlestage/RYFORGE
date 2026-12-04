@@ -431,11 +431,15 @@ pub fn home(ctx: &Ctx<'_>) -> Page {
 
 fn hero(ctx: &Ctx<'_>) -> Element {
     let t = ctx.t();
-    let lines = ["Build.", "Package.", "Deploy."];
+    let lines = t.hero_title;
     let mut offset = 0;
+    // The longest word sizes the title, so that it fits the screen in every language
+    // ("Empaqueter." is longer than "Package.").
+    let longest = lines.iter().map(|l| l.chars().count()).max().unwrap_or(8);
     let title = h1()
         .class("hero__title")
-        .attr("aria-label", "RYFORGE — Build. Package. Deploy.")
+        .style(format!("--len:{longest}"))
+        .attr("aria-label", format!("RYFORGE — {}", lines.join(" ")))
         .children(lines.iter().enumerate().map(|(i, line)| {
             let el = span()
                 .class(if i == 2 {
@@ -445,7 +449,7 @@ fn hero(ctx: &Ctx<'_>) -> Element {
                 })
                 .attr("aria-hidden", "true")
                 .child(split(line, offset));
-            offset += line.len() + 2;
+            offset += line.chars().count() + 2;
             el
         }));
     let chips = ["flame", "layers", "spark"];
@@ -1117,12 +1121,12 @@ fn roadmap(ctx: &Ctx<'_>) -> Element {
 fn identity(ctx: &Ctx<'_>) -> Element {
     let t = ctx.t();
     let values = [
-        "RYFORGE",
-        t.id_values[0],
-        t.id_values[1],
-        t.id_values[2],
-        t.id_values[3],
-        "Build. Package. Deploy.",
+        "RYFORGE".to_owned(),
+        t.id_values[0].to_owned(),
+        t.id_values[1].to_owned(),
+        t.id_values[2].to_owned(),
+        t.id_values[3].to_owned(),
+        t.hero_title.join(" "),
     ];
     let mut seq = Seq(3);
     section()

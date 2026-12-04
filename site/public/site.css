@@ -1207,9 +1207,11 @@ a:hover .roll::after {
   text-transform: uppercase;
 }
 
+/* --len, the number of letters of the longest word (set by the server): a letter of
+   this font is at most about 0.74em wide, and the page leaves 90vw to the text. */
 .hero__title {
   display: grid;
-  font-size: clamp(2.5rem, 13.2vw, 7rem);
+  font-size: clamp(2rem, min(13.2vw, 88vw / (var(--len, 8) * 0.74)), 7rem);
   font-weight: 800;
   line-height: 0.98;
   letter-spacing: -0.035em;
@@ -1237,20 +1239,19 @@ a:hover .roll::after {
   animation-delay: calc(var(--start) + var(--i) * 45ms);
 }
 
+/* The last word glows: solid letters whose color and halo travel along the word, one
+   letter after the other. Not a gradient clipped to the text with a drop-shadow filter:
+   Safari (every browser of the iPhone) then draws the word blurred, barely readable. */
 .hero__line--hot .ch {
-  background: var(--heat);
-  background-size: 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--hot);
   animation:
     rise 0.9s var(--spring) both calc(var(--start) + var(--i) * 45ms),
     heat-text 5s ease-in-out infinite calc(var(--i) * 0.12s);
 }
 
 @keyframes heat-text {
-  0%, 100% { background-position: 0% 50%; filter: drop-shadow(0 0 0 rgba(255, 122, 26, 0)); }
-  50% { background-position: 100% 50%; filter: drop-shadow(0 0 18px rgba(255, 122, 26, 0.55)); }
+  0%, 100% { color: #ffb347; text-shadow: 0 0 0 rgba(255, 122, 26, 0); }
+  50% { color: #ff7a1a; text-shadow: 0 0 18px rgba(255, 122, 26, 0.55); }
 }
 
 .hero__lead {
