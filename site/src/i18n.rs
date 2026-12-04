@@ -247,7 +247,7 @@ pub const EN: Texts = Texts {
     brand_aria: "RYFORGE, home",
     menu: "Menu",
     lang_aria: "Language",
-    status: "Specification v0.1 · in design",
+    status: "v0.1 · available",
     loader: "Heating the forge",
 
     hero_kicker: "Official Rythme tooling",
@@ -451,21 +451,21 @@ pub const EN: Texts = Texts {
     ],
     term_title: "terminal — my-rythme-app",
     term_replay: "Replay",
-    term_note: "Illustrative output: RYFORGE is in design.",
+    term_note: "The log of a real build on Heroku, shortened.",
     term_log: [
         "-----> RYFORGE · Rythme application detected",
-        "-----> Language version read from the project configuration",
+        "-----> Installing Rythme (v1.2.0) · SHA-256 verified",
         "-----> Resolving dependencies (cache restored)",
-        "-----> Compiling in release mode",
-        "-----> Removing build files, caching artifacts",
-        "-----> Launch command detected: web",
+        "-----> Checking the program (rythme check)",
+        "-----> Preparing the runtime",
+        "       Launch command detected: web: rythme run",
         "       Build succeeded ✓ — application ready",
     ],
 
     repo_label: "Repository",
     repo_title: "An organization ready to grow.",
     repo_lead: "The initial structure separates every responsibility of the engine, its tests and its documentation.",
-    repo_note: "Indicative structure, to adapt to the buildpack protocol that is chosen.",
+    repo_note: "The structure aimed at: today, each module is a file of lib/ (detector.sh, compiler.sh…), run by bin/compile.",
     repo_desc: [
         "the engine",
         "project detection",
@@ -525,7 +525,7 @@ pub const EN: Texts = Texts {
     goal_text: "RYFORGE must become the official reference for deploying applications written in Rythme. Not a mere script that compiles code: a true build and deployment infrastructure — reliable, fast, maintainable and built to evolve.",
 
     cta_title: "Ready to forge?",
-    cta_text: "RYFORGE is being designed in the open. Follow the project, and discover the Rythme language it is built for.",
+    cta_text: "RYFORGE is built in the open: deploy your first Rythme app on Heroku, and discover the language it is made for.",
     cta_primary: "Follow RYFORGE on GitHub",
     cta_secondary: "Discover Rythme",
 
@@ -591,7 +591,7 @@ pub const FR: Texts = Texts {
     brand_aria: "RYFORGE, accueil",
     menu: "Menu",
     lang_aria: "Langue",
-    status: "Spécification v0.1 · en conception",
+    status: "v0.1 · disponible",
     loader: "La forge chauffe",
 
     hero_kicker: "Outillage officiel de Rythme",
@@ -815,21 +815,21 @@ pub const FR: Texts = Texts {
     ],
     term_title: "terminal — mon-app-rythme",
     term_replay: "Rejouer",
-    term_note: "Sortie illustrative : RYFORGE est en conception.",
+    term_note: "Le log d'un vrai build sur Heroku, abrégé et traduit.",
     term_log: [
         "-----> RYFORGE · application Rythme détectée",
-        "-----> Version du langage lue dans la configuration du projet",
+        "-----> Installation de Rythme (v1.2.0) · SHA-256 vérifié",
         "-----> Résolution des dépendances (cache restauré)",
-        "-----> Compilation en mode release",
-        "-----> Fichiers de construction retirés, artefacts en cache",
-        "-----> Commande de lancement détectée : web",
+        "-----> Vérification du programme (rythme check)",
+        "-----> Préparation de l'environnement d'exécution",
+        "       Commande de lancement détectée : web: rythme run",
         "       Construction réussie ✓ — application prête",
     ],
 
     repo_label: "Organisation du dépôt",
     repo_title: "Une organisation prête à grandir.",
     repo_lead: "La structure initiale sépare chaque responsabilité du moteur, ses tests et sa documentation.",
-    repo_note: "Structure indicative, à adapter au protocole de buildpack retenu.",
+    repo_note: "La structure visée : aujourd'hui, chaque module est un fichier de lib/ (detector.sh, compiler.sh…), lancé par bin/compile.",
     repo_desc: [
         "le moteur",
         "détection du projet",
@@ -895,7 +895,7 @@ pub const FR: Texts = Texts {
     goal_text: "RYFORGE doit devenir la référence officielle pour déployer des applications développées en Rythme. Pas un simple script qui compile du code : une véritable infrastructure de construction et de déploiement, fiable, rapide, maintenable et évolutive.",
 
     cta_title: "Prêt à forger ?",
-    cta_text: "RYFORGE se conçoit au grand jour. Suivez le projet, et découvrez le langage Rythme pour lequel il est fait.",
+    cta_text: "RYFORGE se construit au grand jour : déployez votre première application Rythme sur Heroku, et découvrez le langage pour lequel il est fait.",
     cta_primary: "Suivre RYFORGE sur GitHub",
     cta_secondary: "Découvrir Rythme",
 
@@ -961,7 +961,7 @@ pub const ES: Texts = Texts {
     brand_aria: "RYFORGE, inicio",
     menu: "Menú",
     lang_aria: "Idioma",
-    status: "Especificación v0.1 · en diseño",
+    status: "v0.1 · disponible",
     loader: "Calentando la forja",
 
     hero_kicker: "Herramientas oficiales de Rythme",
@@ -1182,21 +1182,21 @@ pub const ES: Texts = Texts {
     ],
     term_title: "terminal — mi-app-rythme",
     term_replay: "Repetir",
-    term_note: "Salida ilustrativa: RYFORGE está en diseño.",
+    term_note: "El log de un build real en Heroku, abreviado y traducido.",
     term_log: [
         "-----> RYFORGE · aplicación Rythme detectada",
-        "-----> Versión del lenguaje leída de la configuración del proyecto",
+        "-----> Instalando Rythme (v1.2.0) · SHA-256 verificado",
         "-----> Resolviendo dependencias (caché restaurada)",
-        "-----> Compilando en modo release",
-        "-----> Archivos de construcción eliminados, artefactos en caché",
-        "-----> Comando de arranque detectado: web",
+        "-----> Verificando el programa (rythme check)",
+        "-----> Preparando el entorno de ejecución",
+        "       Comando de arranque detectado: web: rythme run",
         "       Construcción correcta ✓ — aplicación lista",
     ],
 
     repo_label: "Organización del repositorio",
     repo_title: "Una organización lista para crecer.",
     repo_lead: "La estructura inicial separa cada responsabilidad del motor, sus pruebas y su documentación.",
-    repo_note: "Estructura indicativa, que se adaptará al protocolo de buildpack elegido.",
+    repo_note: "La estructura prevista: hoy, cada módulo es un archivo de lib/ (detector.sh, compiler.sh…), que ejecuta bin/compile.",
     repo_desc: [
         "el motor",
         "detección del proyecto",
@@ -1259,7 +1259,7 @@ pub const ES: Texts = Texts {
     goal_text: "RYFORGE debe convertirse en la referencia oficial para desplegar aplicaciones escritas en Rythme. No un simple script que compila código: una verdadera infraestructura de construcción y despliegue, fiable, rápida, mantenible y evolutiva.",
 
     cta_title: "¿Listo para forjar?",
-    cta_text: "RYFORGE se diseña a la vista de todos. Sigue el proyecto y descubre el lenguaje Rythme para el que está hecho.",
+    cta_text: "RYFORGE se construye a la vista de todos: despliega tu primera aplicación Rythme en Heroku y descubre el lenguaje para el que está hecho.",
     cta_primary: "Seguir RYFORGE en GitHub",
     cta_secondary: "Descubrir Rythme",
 
